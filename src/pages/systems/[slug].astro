@@ -1,0 +1,188 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import FaqList from "../../components/FaqList.astro";
+import WhatNext from "../../components/WhatNext.astro";
+import { getHub, getSystem, hubs, relatedSystems, systems, systemsInHub } from "../../data/systems";
+import { getService } from "../../data/services";
+import { locations } from "../../data/locations";
+import { crumbSchema, faqSchema, serviceSchema, webPageSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return [...hubs, ...systems].map((item) => ({ params: { slug: item.slug } }));
+}
+
+const slug = Astro.params.slug ?? "";
+const hub = getHub(slug);
+const system = getSystem(slug);
+if (!hub && !system) {
+  throw new Error(`Unknown system path: ${slug}`);
+}
+
+const pageTitle = hub ? hub.title : system!.title;
+const description = hub ? hub.description : system!.description;
+const h1 = hub ? hub.h1 : system!.h1;
+const crumbs = hub
+  ? [
+      { name: "Home", path: "/" },
+      { name: "Systems", path: "/systems/" },
+      { name: hub.name, path: `/systems/${hub.slug}/` },
+    ]
+  : [
+      { name: "Home", path: "/" },
+      { name: "Systems", path: "/systems/" },
+      { name: getHub(system!.hub)!.name, path: `/systems/${system!.hub}/` },
+      { name: system!.name, path: `/systems/${system!.slug}/` },
+    ];
+const path = `/systems/${slug}/`;
+const jsonLd = [
+  webPageSchema({ name: h1, description, path }),
+  crumbSchema(crumbs),
+  serviceSchema({
+    name: hub ? hub.name : `${system!.name} support`,
+    description,
+    path,
+    serviceType: hub ? "Legacy system support" : `${system!.name} support`,
+  }),
+  ...(system ? [faqSchema(system.faqs)] : []),
+];
+const hubSystems = hub ? systemsInHub(hub.slug) : [];
+const related = system ? relatedSystems(system.related) : [];
+const serviceLinks = system
+  ? system.services.map((item) => getService(item)).filter((item) => item !== undefined)
+  : [];
+---
+
+<Base title={pageTitle} description={description} crumbs={crumbs} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    {
+      hub && (
+        <>
+          <p class="text-sm font-medium text-teal">Systems</p>
+          <h1 class="mt-2 max-w-3xl font-serif text-4xl text-navy md:text-5xl">{hub.h1}</h1>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed">{hub.lede}</p>
+          <div class="mt-6 max-w-3xl space-y-4 leading-relaxed">
+            {hub.body.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          <h2 class="mt-10 font-serif text-3xl text-navy">What we cover in this group</h2>
+          <ul class="mt-4 grid gap-4 md:grid-cols-2">
+            {hubSystems.map((item) => (
+              <li class="rounded-md border border-line bg-paper p-5">
+                <h3 class="font-serif text-xl text-navy">
+                  <a class="underline decoration-line underline-offset-2 hover:text-teal" href={`/systems/${item.slug}/`}>
+                    {item.name}
+                  </a>
+                </h3>
+                <p class="mt-2 leading-relaxed">{item.lede}</p>
+              </li>
+            ))}
+          </ul>
+          <CtaPanel
+            heading={`Get help with ${hub.name.toLowerCase()}`}
+            body="Tell us which system has broken. If it is down today, use the emergency callback and we will aim to phone within the hour in working hours."
+            subject={hub.name}
+            bookHash="#triage"
+          />
+        </>
+      )
+    }
+    {
+      system && (
+        <>
+          <p class="text-sm font-medium text-teal">
+            <a class="underline decoration-line underline-offset-2" href={`/systems/${system.hub}/`}>
+              {getHub(system.hub)!.name}
+            </a>
+          </p>
+          <h1 class="mt-2 max-w-3xl font-serif text-4xl text-navy md:text-5xl">{system.h1}</h1>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed">{system.lede}</p>
+
+          <h2 class="mt-10 font-serif text-3xl text-navy">Symptoms and problems</h2>
+          <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+            {system.symptoms.map((symptom) => (
+              <li>{symptom}</li>
+            ))}
+          </ul>
+          <div class="mt-6 max-w-3xl space-y-4 leading-relaxed">
+            {system.problems.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+
+          <h2 class="mt-10 font-serif text-3xl text-navy">What we do</h2>
+          <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+            {system.whatWeDo.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+
+          <h2 class="mt-10 font-serif text-3xl text-navy">Remote or on site</h2>
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            <section class="rounded-md border border-line bg-paper p-5">
+              <h3 class="font-serif text-xl text-navy">Remote</h3>
+              <p class="mt-2 leading-relaxed">{system.remote}</p>
+              <a class="mt-3 inline-block underline decoration-line underline-offset-2" href="/services/remote-support/">
+                How remote support works
+              </a>
+            </section>
+            <section class="rounded-md border border-line bg-paper p-5">
+              <h3 class="font-serif text-xl text-navy">On site</h3>
+              <p class="mt-2 leading-relaxed">{system.onSite}</p>
+              <a class="mt-3 inline-block underline decoration-line underline-offset-2" href="/services/on-site-visit/">
+                What an on-site visit includes
+              </a>
+            </section>
+          </div>
+
+          <h2 class="mt-10 font-serif text-3xl text-navy">Related services</h2>
+          <ul class="mt-4 flex flex-wrap gap-3">
+            {serviceLinks.map((service) => (
+              <li>
+                <a class="inline-flex min-h-11 items-center rounded-md border border-line bg-paper px-3 underline decoration-line underline-offset-2" href={`/services/${service.slug}/`}>
+                  {service.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h2 class="mt-10 font-serif text-3xl text-navy">Related systems</h2>
+          <ul class="mt-4 grid gap-3 md:grid-cols-3">
+            {related.map((item) => (
+              <li>
+                <a class="block rounded-md border border-line bg-paper p-4 underline decoration-line underline-offset-2 hover:border-teal" href={`/systems/${item.slug}/`}>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h2 class="mt-10 font-serif text-3xl text-navy">Where we come on site</h2>
+          <p class="mt-3 max-w-3xl leading-relaxed">
+            Remote support is UK-wide. On-site visits are regular in these towns, with travel included in the day rate.
+          </p>
+          <ul class="mt-4 flex flex-wrap gap-3">
+            {locations.map((location) => (
+              <li>
+                <a class="inline-flex min-h-11 items-center underline decoration-line underline-offset-2" href={`/locations/${location.slug}/`}>
+                  {location.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <FaqList faqs={system.faqs} />
+          <WhatNext />
+          <CtaPanel
+            heading={`Get help with ${system.name}`}
+            body={`This enquiry is about ${system.name}. Tell us what it is doing, and whether you need someone on site. If work has stopped, ask for an emergency callback.`}
+            subject={`${system.name} support`}
+            system={system.name}
+            bookHash="#triage"
+          />
+        </>
+      )
+    }
+  </article>
+</Base>
