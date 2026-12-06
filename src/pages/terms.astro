@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { gbp, site } from "../config/site";
+import { crumbSchema, webPageSchema } from "../lib/schema";
+
+const title = "Terms of business";
+const description = `Skeleton terms for ${site.name}. A written quote is the contract. Have a solicitor review this before you rely on it.`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Terms", path: "/terms/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/terms/" }), crumbSchema(crumbs)]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy">Terms of business</h1>
+    <p class="mt-4 leading-relaxed">This is a skeleton for the owner to have reviewed by a solicitor before it is used as a contract. It is not legal advice, and the website is not itself a contract. Work starts when you accept a written quote, or when you expressly ask us to begin at the published day rate of {gbp(site.prices.dayRate)}.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Scope</h2>
+    <p class="mt-3 leading-relaxed">The quote names the system, the result, what is included, and what is not. Anything else is a new quote or day-rate work, agreed before we do it. We do not take responsibility for systems we were not asked to look at, or for advice from your accountant, controls engineer or software vendor.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Your part</h2>
+    <p class="mt-3 leading-relaxed">You provide access, a person who knows the process, and the right to work on the system. You tell us about backups you already have, about downtime you cannot accept, and about anyone else who administers the network. If a password is missing, the work may stop until it is found.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Backups and old software</h2>
+    <p class="mt-3 leading-relaxed">We take a backup before we change a live system, and we test a restore where that is practical. Unsupported software can still fail. We do not warrant that Windows XP, an abandoned plugin or a corrupt file can be made as good as new. We do warrant that we will not pretend a backup exists when the test failed.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Price and VAT</h2>
+    <p class="mt-3 leading-relaxed">{site.prices.vatNote} Fixed fees are for the result in the quote. Care plans are monthly, with the hours and the notice period written on the plan. Travel inside the listed towns is included in an on-site day. Other travel is quoted. Invoices are due as the quote states. We may pause work that is unpaid.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Liability</h2>
+    <p class="mt-3 leading-relaxed">A cap should be agreed in the quote, at a level that is reasonable for the risk and for the insurance in place, and it should be written down with the reason. Carve-outs for death, personal injury, fraud, and for data-protection duties that cannot legally be capped, sit outside it. Do not rely on a single multiple copied from this page. A solicitor should set the wording against the insurance policy.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Data and AI</h2>
+    <p class="mt-3 leading-relaxed">Where we see personal data we act as a processor and the data processing terms apply. AI is used to draft reading and documentation. A person reviews it. Client data is not put into a public AI tool. Sub-processors are listed in those terms.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Cancelling a visit</h2>
+    <p class="mt-3 leading-relaxed">A booked on-site day cancelled with less than two working days' notice may be charged, because the day was held. Emergencies that we cannot reach because the site will not let us in are the same. Say so in the quote if a different rule is agreed.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Law</h2>
+    <p class="mt-3 leading-relaxed">These terms are intended to be read under the law of England and Wales. Confirm that with your solicitor, along with the liability cap, before you send them to a client.</p>
+  </article>
+</Base>

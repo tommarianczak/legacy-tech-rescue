@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { systems } from "../data/systems";
+import { webPageSchema } from "../lib/schema";
+
+const title = "That page is not here";
+const description = "The page you asked for is missing. Try the system list, the emergency callback, or the quote form.";
+const popular = ["microsoft-access-database-support", "vb6-application-support", "windows-7-support", "windows-server-2012-support", "industrial-shop-floor-pc-support", "legacy-email-exchange-support"];
+---
+
+<Base title={title} description={description} noindex jsonLd={[webPageSchema({ name: title, description, path: "/404/" })]}>
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy">That page is not here</h1>
+    <p class="mt-4 text-lg leading-relaxed">The address may be old. The system you need is probably still on the list. If it is down now, skip the search and ask for a callback.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="inline-flex min-h-11 items-center rounded-md bg-rust px-4 font-medium text-white" href="/book/#emergency">Emergency callback</a>
+      <a class="inline-flex min-h-11 items-center rounded-md bg-teal px-4 font-medium text-white" href="/quote/">Get a quote</a>
+      <a class="inline-flex min-h-11 items-center underline" href="/systems/">All systems</a>
+    </div>
+    <h2 class="mt-10 font-serif text-2xl text-navy">Often what people meant</h2>
+    <ul class="mt-4 grid gap-2">
+      {
+        popular.map((slug) => {
+          const system = systems.find((item) => item.slug === slug);
+          if (!system) return null;
+          return (
+            <li>
+              <a class="underline" href={`/systems/${system.slug}/`}>{system.name} support</a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </article>
+</Base>
