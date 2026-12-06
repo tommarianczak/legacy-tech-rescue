@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import FaqList from "../../components/FaqList.astro";
+import WhatNext from "../../components/WhatNext.astro";
+import { getLocation, locations } from "../../data/locations";
+import { getSystem } from "../../data/systems";
+import { crumbSchema, faqSchema, serviceSchema, webPageSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return locations.map((location) => ({ params: { slug: location.slug } }));
+}
+
+const location = getLocation(Astro.params.slug ?? "");
+if (!location) {
+  throw new Error(`Unknown location: ${Astro.params.slug}`);
+}
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Locations", path: "/locations/" },
+  { name: location.name, path: `/locations/${location.slug}/` },
+];
+const path = `/locations/${location.slug}/`;
+const systemLinks = location.systems.map((slug) => getSystem(slug)).filter((item) => item !== undefined);
+const nearby = location.nearby.map((slug) => getLocation(slug)).filter((item) => item !== undefined);
+const jsonLd = [
+  webPageSchema({ name: location.h1, description: location.description, path }),
+  crumbSchema(crumbs),
+  serviceSchema({
+    name: `On-site legacy support in ${location.name}`,
+    description: location.description,
+    path,
+    serviceType: "On-site legacy system support",
+  }),
+  faqSchema(location.faqs),
+];
+---
+
+<Base title={location.title} description={location.description} crumbs={crumbs} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <p class="text-sm font-medium text-teal">On-site cover</p>
+    <h1 class="mt-2 max-w-3xl font-serif text-4xl text-navy md:text-5xl">{location.h1}</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">{location.lede}</p>
+    <div class="mt-6 max-w-3xl space-y-4 leading-relaxed">
+      {location.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <h2 class="mt-10 font-serif text-3xl text-navy">Useful next pages</h2>
+    <ul class="mt-4 grid gap-3 md:grid-cols-3">
+      <li>
+        <a class="block rounded-md border border-line bg-paper p-4 underline decoration-line underline-offset-2" href="/services/on-site-visit/">On-site visit</a>
+      </li>
+      <li>
+        <a class="block rounded-md border border-line bg-paper p-4 underline decoration-line underline-offset-2" href="/services/remote-support/">Remote support</a>
+      </li>
+      <li>
+        <a class="block rounded-md border border-line bg-paper p-4 underline decoration-line underline-offset-2" href="/services/health-check/">Health check</a>
+      </li>
+    </ul>
+    <h2 class="mt-10 font-serif text-3xl text-navy">Systems we often see here</h2>
+    <ul class="mt-4 grid gap-3 md:grid-cols-2">
+      {
+        systemLinks.map((system) => (
+          <li>
+            <a class="block rounded-md border border-line bg-paper p-4" href={`/systems/${system.slug}/`}>
+              <span class="font-serif text-xl text-navy underline decoration-line underline-offset-2">{system.name}</span>
+              <span class="mt-2 block leading-relaxed">{system.lede}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <h2 class="mt-10 font-serif text-3xl text-navy">Nearby cover</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {
+        nearby.map((item) => (
+          <li>
+            <a class="underline decoration-line underline-offset-2" href={`/locations/${item.slug}/`}>
+              {item.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <FaqList faqs={location.faqs} />
+    <WhatNext />
+    <CtaPanel
+      heading={`Book help in ${location.name}`}
+      body={`Tell us the system and the postcode. This note is for ${location.name}. If you are elsewhere in the UK and the system can be reached remotely, say that and we will not invent a visit.`}
+      subject={`On-site help in ${location.name}`}
+      location={location.name}
+      bookHash="#on-site"
+    />
+  </article>
+</Base>
