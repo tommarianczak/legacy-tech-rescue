@@ -1,0 +1,32 @@
+---
+import { site, telHref, whatsappHref } from "../config/site";
+---
+
+<nav
+  aria-label="Quick contact"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper md:hidden"
+>
+  <ul class="grid grid-cols-4">
+    <li>
+      <a href={telHref} class="flex min-h-14 flex-col items-center justify-center text-xs font-medium text-navy">
+        Call
+        <span class="sr-only"> {site.phoneDisplay}</span>
+      </a>
+    </li>
+    <li>
+      <a href={whatsappHref} class="flex min-h-14 flex-col items-center justify-center text-xs font-medium text-navy">
+        WhatsApp
+      </a>
+    </li>
+    <li>
+      <a href="/book/" class="flex min-h-14 flex-col items-center justify-center text-xs font-medium text-navy">
+        Book
+      </a>
+    </li>
+    <li>
+      <a href="/quote/" class="flex min-h-14 flex-col items-center justify-center bg-teal text-xs font-medium text-white">
+        Get a quote
+      </a>
+    </li>
+  </ul>
+</nav>

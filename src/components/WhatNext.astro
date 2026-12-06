@@ -1,0 +1,40 @@
+---
+import { site } from "../config/site";
+
+const steps = [
+  {
+    title: "Tell us what has broken",
+    text: "Use the quote form, book a free 15-minute triage call, or ask for an emergency callback if work has stopped.",
+  },
+  {
+    title: "We reply with a next step and a price",
+    text: `${site.response.urgent} ${site.response.standard} A health check or a short piece of work has a fixed price before we start.`,
+  },
+  {
+    title: "We back up before we change anything",
+    text: "Where a copy can be taken, we prove it restores. Live changes wait for that, and for your go-ahead.",
+  },
+  {
+    title: "We leave it running, documented and supported",
+    text: "You get a plain-English note of what the system is, what we did, and how to reach us next time.",
+  },
+];
+---
+
+<section class="mt-14" aria-labelledby="next-heading">
+  <h2 id="next-heading" class="font-serif text-3xl text-navy">What happens next</h2>
+  <p class="mt-3 max-w-3xl leading-relaxed">
+    {site.hours.summary}. {site.response.outOfHours}
+  </p>
+  <ol class="mt-6 grid gap-4 md:grid-cols-2">
+    {
+      steps.map((step, index) => (
+        <li class="rounded-md border border-line bg-paper p-5">
+          <p class="text-sm font-medium text-teal">Step {index + 1}</p>
+          <h3 class="mt-1 font-serif text-xl text-navy">{step.title}</h3>
+          <p class="mt-2 leading-relaxed">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
