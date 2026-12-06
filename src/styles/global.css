@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-navy: #1a2744;
+  --color-navy-deep: #10182c;
+  --color-teal: #0e5c56;
+  --color-teal-dark: #0a4540;
+  --color-cream: #f3efe6;
+  --color-paper: #fffcf8;
+  --color-line: #e3dcd0;
+  --color-rust: #8c3412;
+  --color-rust-dark: #6b270e;
+  --color-sand: #e7e0d4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8.5rem;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #cfe5e2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#quote-wizard .wizard-nav,
+#quote-wizard [data-wizard-progress] {
+  display: none;
+}
+
+#quote-wizard.is-wizard .wizard-nav {
+  display: flex;
+}
+
+#quote-wizard.is-wizard .wizard-fallback {
+  display: none;
+}
+
+#quote-wizard.is-wizard [data-wizard-progress] {
+  display: block;
+}

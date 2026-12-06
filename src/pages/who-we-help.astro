@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { crumbSchema, webPageSchema } from "../lib/schema";
+
+const title = "Who we help";
+const description = "We help UK firms whose old software, PCs or servers still run the work: manufacturers, warehouses, trades, professional practices, and careful IBM i or COBOL engagements.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Who we help", path: "/who-we-help/" },
+];
+const buyers = [
+  {
+    name: "Manufacturers and shop-floor firms",
+    text: "A line that depends on a Windows PC, an HMI panel or a program the integrator no longer answers about. We keep that PC recoverable and off the office network. We do not rewrite safety logic.",
+  },
+  {
+    name: "Haulage, warehousing and distribution",
+    text: "Pick lists, a back-office database, a server that moved unit by unit, and a firewall that grew port forwards. Milton Keynes, Bicester, Banbury and Reading see a lot of this. Remote support covers the depot that is farther away.",
+  },
+  {
+    name: "Contractors and plant hire",
+    text: "Job systems in Access or VB6, a yard PC, and a workbook that prices the hire. The office can look informal. The data is still the business.",
+  },
+  {
+    name: "Professional practices",
+    text: "Solicitors, accountants and other small practices whose reporting, matters or management accounts still depend on Access or Excel. We repair the tool. We do not give legal or tax advice, and we do not file your returns.",
+  },
+  {
+    name: "IBM i and COBOL, carefully",
+    text: "Operations, backups, access and documentation for a system the last expert has left. Deep development is scoped properly, with a specialist when the work is larger than a small practice should hold alone. We would rather say that on the first call.",
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/who-we-help/" }), crumbSchema(crumbs)]}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="max-w-3xl font-serif text-4xl text-navy md:text-5xl">Firms that still depend on a system other people have walked away from</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">The buyer is usually a director, a production manager, a bookkeeper or an IT lead who has already been told the system is too old. It is too old. It is also still how the money or the goods move.</p>
+    <ul class="mt-8 grid gap-4">
+      {
+        buyers.map((buyer) => (
+          <li class="rounded-md border border-line bg-paper p-5">
+            <h2 class="font-serif text-2xl text-navy">{buyer.name}</h2>
+            <p class="mt-2 max-w-3xl leading-relaxed">{buyer.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <h2 class="mt-10 font-serif text-3xl text-navy">How the work usually starts</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">A fixed-price health check, or an emergency call if the system is already down. Then a project to stabilise and document it. Then a care plan if you want a named person next time. Migration is a later decision, made with the current behaviour written down.</p>
+    <p class="mt-3 max-w-3xl leading-relaxed">Large public-sector procurements are a poor first conversation. If you have a framework and a six-month form, we are probably not the fastest route. A direct introduction from an accountant or a local IT firm that does not want the legacy job is the fastest.</p>
+    <p class="mt-6">
+      <a class="inline-flex min-h-11 items-center rounded-md bg-teal px-4 font-medium text-white" href="/quote/">Tell us what is broken</a>
+    </p>
+  </article>
+</Base>

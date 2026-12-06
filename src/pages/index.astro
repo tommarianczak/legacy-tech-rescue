@@ -1,0 +1,153 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingCard from "../components/BookingCard.astro";
+import WhatNext from "../components/WhatNext.astro";
+import FaqList from "../components/FaqList.astro";
+import { bookingEvent, gbp, site } from "../config/site";
+import { hubs } from "../data/systems";
+import { services } from "../data/services";
+import { locations } from "../data/locations";
+import { faqSchema, webPageSchema } from "../lib/schema";
+
+const faqs = [
+  {
+    question: "Can you work remotely?",
+    answer: "Yes, anywhere in the UK, when the system can be reached safely. Access, VBA, old code and many servers are remote work. A PC that will not boot, a till, or a machine on a line usually needs a visit first.",
+  },
+  {
+    question: "Do you come on site?",
+    answer: `Yes. Regular on-site cover is Thame, Oxford, Aylesbury, High Wycombe, Bicester, Banbury, Reading and Milton Keynes, with travel included in the ${gbp(site.prices.dayRate)} day rate. Farther visits are quoted before we book.`,
+  },
+  {
+    question: "How quickly do you reply?",
+    answer: `${site.response.urgent} ${site.response.standard} ${site.response.outOfHours}`,
+  },
+  {
+    question: "What does a health check cost?",
+    answer: `A remote health check starts at ${gbp(site.prices.healthCheckFrom)}, ${site.prices.vatNote.toLowerCase()} You get written findings, a backup result and a priced next step. You can stop there.`,
+  },
+  {
+    question: "Will you change anything before there is a backup?",
+    answer: "No, unless the disk is failing and making the copy is the race. We tell you when that is the case. Live changes wait for a copy and for your go-ahead.",
+  },
+];
+
+const jsonLd = [
+  webPageSchema({
+    name: site.tagline,
+    description: site.description,
+    path: "/",
+  }),
+  faqSchema(faqs),
+];
+---
+
+<Base title={site.tagline} description={site.description} jsonLd={jsonLd}>
+  <section class="border-b border-line bg-paper">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+      <div>
+        <p class="text-sm font-medium text-teal">UK legacy systems support</p>
+        <h1 class="mt-3 max-w-3xl font-serif text-4xl leading-tight text-navy md:text-6xl">
+          We keep your old systems running and safe.
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed">
+          Remotely or on site, at fixed prices. Access databases, VB6, old Windows, shop-floor PCs, servers and the awkward software everyone else has retired.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/quote/" class="inline-flex min-h-11 items-center rounded-md bg-teal px-4 font-medium text-white hover:bg-teal-dark">Get a quote</a>
+          <a href="/book/#triage" class="inline-flex min-h-11 items-center rounded-md border border-navy px-4 font-medium text-navy">Book a free triage call</a>
+          <a href="/book/#emergency" class="inline-flex min-h-11 items-center rounded-md px-4 font-medium text-rust underline decoration-rust/40 underline-offset-2">System down? Emergency callback</a>
+        </div>
+      </div>
+      <div>
+      <dl class="grid gap-3 rounded-md border border-line bg-cream p-5">
+        <div>
+          <dt class="text-sm text-muted">Remote health check</dt>
+          <dd class="font-serif text-2xl text-navy">From {gbp(site.prices.healthCheckFrom)}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Published day rate</dt>
+          <dd class="font-serif text-2xl text-navy">{gbp(site.prices.dayRate)}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Care plans</dt>
+          <dd class="font-serif text-2xl text-navy">From {gbp(site.prices.carePlans[0].monthly)} a month</dd>
+        </div>
+      </dl>
+      <p class="mt-3 text-sm text-muted">{site.prices.vatNote} {site.response.standard}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="font-serif text-3xl text-navy">What is breaking?</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">Start with the kind of system. Each page is written for the day it fails, not for a brochure.</p>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        hubs.map((hub) => (
+          <li class="rounded-md border border-line bg-paper p-5">
+            <h3 class="font-serif text-2xl text-navy">
+              <a class="underline decoration-line underline-offset-2 hover:text-teal" href={`/systems/${hub.slug}/`}>{hub.name}</a>
+            </h3>
+            <p class="mt-2 leading-relaxed">{hub.lede}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="border-y border-line bg-paper">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="font-serif text-3xl text-navy">How the work is sold</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed">A fixed-price look first, then a project to make it recoverable, then a monthly plan if you want us to keep watching it. The day rate is for work outside that, not the headline.</p>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          services.slice(0, 6).map((service) => (
+            <li class="rounded-md border border-line p-5">
+              <h3 class="font-serif text-xl text-navy">
+                <a class="underline decoration-line underline-offset-2" href={`/services/${service.slug}/`}>{service.name}</a>
+              </h3>
+              <p class="mt-2 leading-relaxed">{service.lede}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4">
+        <a class="underline decoration-line underline-offset-2" href="/services/remote-support/">Read how remote support stays safe</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-2">
+    <div>
+      <h2 class="font-serif text-3xl text-navy">On site, then remote</h2>
+      <p class="mt-3 leading-relaxed">We come to your premises, secure the old system, and fit the gear that lets us look after it afterwards. Backups and an image. The PC taken off the open network. Patching only where a patch will not break the job. Accounts tidied. Then a VPN or zero-trust gateway, out-of-band access where the PC itself may hang, and monitoring.</p>
+      <p class="mt-3 leading-relaxed">The visit is a success when the next call does not need the van.</p>
+      <a href="/services/on-site-visit/" class="mt-4 inline-flex min-h-11 items-center font-medium text-teal underline decoration-line underline-offset-2">The on-site visit, in full</a>
+    </div>
+    <div>
+      <h2 class="font-serif text-3xl text-navy">Who it is for</h2>
+      <p class="mt-3 leading-relaxed">Manufacturers and shop-floor firms. Haulage, warehousing, contractors and plant hire. Professional practices whose real system is Access or a workbook. Businesses with an old server, an old till, or a green-screen system the last expert has left.</p>
+      <a href="/who-we-help/" class="mt-4 inline-flex min-h-11 items-center font-medium text-teal underline decoration-line underline-offset-2">Who we help</a>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-4">
+    <BookingCard event={bookingEvent("triage")} />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="font-serif text-3xl text-navy">On-site towns, and remote everywhere else</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {
+        locations.map((location) => (
+          <li>
+            <a class="inline-flex min-h-11 items-center rounded-md border border-line bg-paper px-3" href={`/locations/${location.slug}/`}>{location.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <WhatNext />
+    <FaqList faqs={faqs} />
+  </section>
+</Base>

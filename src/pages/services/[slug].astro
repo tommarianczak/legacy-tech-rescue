@@ -1,0 +1,103 @@
+---
+import Base from "../../layouts/Base.astro";
+import BookingCard from "../../components/BookingCard.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import FaqList from "../../components/FaqList.astro";
+import WhatNext from "../../components/WhatNext.astro";
+import { bookingEvent } from "../../config/site";
+import { getService, services } from "../../data/services";
+import { getSystem } from "../../data/systems";
+import { locations } from "../../data/locations";
+import { crumbSchema, faqSchema, serviceSchema, webPageSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug } }));
+}
+
+const service = getService(Astro.params.slug ?? "");
+if (!service) {
+  throw new Error(`Unknown service: ${Astro.params.slug}`);
+}
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+  { name: service.name, path: `/services/${service.slug}/` },
+];
+const path = `/services/${service.slug}/`;
+const eventId = service.bookHash.replace("#", "");
+const event = bookingEvent(eventId);
+const systemLinks = service.systems.map((slug) => getSystem(slug)).filter((item) => item !== undefined);
+const jsonLd = [
+  webPageSchema({ name: service.h1, description: service.description, path }),
+  crumbSchema(crumbs),
+  serviceSchema({
+    name: service.name,
+    description: service.description,
+    path,
+    serviceType: service.name,
+  }),
+  faqSchema(service.faqs),
+];
+---
+
+<Base title={service.title} description={service.description} crumbs={crumbs} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <p class="text-sm font-medium text-teal">Services</p>
+    <h1 class="mt-2 max-w-3xl font-serif text-4xl text-navy md:text-5xl">{service.h1}</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">{service.lede}</p>
+    <div class="mt-6 max-w-3xl space-y-4 leading-relaxed">
+      {service.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <h2 class="mt-10 font-serif text-3xl text-navy">What is included</h2>
+    <ul class="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed">
+      {service.includes.map((item) => <li>{item}</li>)}
+    </ul>
+    <h2 class="mt-10 font-serif text-3xl text-navy">Remote or on site</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h3 class="font-serif text-xl text-navy">Remote</h3>
+        <p class="mt-2 leading-relaxed">{service.remote}</p>
+      </section>
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h3 class="font-serif text-xl text-navy">On site</h3>
+        <p class="mt-2 leading-relaxed">{service.onSite}</p>
+      </section>
+    </div>
+    <h2 class="mt-10 font-serif text-3xl text-navy">Systems this often covers</h2>
+    <ul class="mt-4 grid gap-3 md:grid-cols-2">
+      {
+        systemLinks.map((system) => (
+          <li>
+            <a class="block rounded-md border border-line bg-paper p-4 underline decoration-line underline-offset-2" href={`/systems/${system.slug}/`}>
+              {system.h1}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <h2 class="mt-10 font-serif text-3xl text-navy">On-site towns</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">
+      {
+        locations.map((location) => (
+          <li>
+            <a class="underline decoration-line underline-offset-2" href={`/locations/${location.slug}/`}>
+              {location.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-10">
+      <BookingCard event={event} />
+    </div>
+    <FaqList faqs={service.faqs} />
+    <WhatNext />
+    <CtaPanel
+      heading={`Ask about ${service.name.toLowerCase()}`}
+      body="Say what the system is and how urgent it feels. We reply with a next step and a price, not a vague promise to take a look."
+      subject={service.name}
+      service={service.name}
+      bookHash={service.bookHash}
+    />
+  </article>
+</Base>

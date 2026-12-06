@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import { locations } from "../../data/locations";
+import { crumbSchema, webPageSchema } from "../../lib/schema";
+
+const title = "On-site cover and UK-wide remote support";
+const description = "On-site legacy support in Thame, Oxford, Aylesbury, High Wycombe, Bicester, Banbury, Reading and Milton Keynes, with remote support across the UK.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Locations", path: "/locations/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/locations/" }), crumbSchema(crumbs)]}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy md:text-5xl">Where we come on site</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">The van covers a practical arc around Thame. Remote support covers the rest of the UK. We do not pretend to have an office in every town, and we do not publish a street address.</p>
+    <ul class="mt-8 grid gap-4 md:grid-cols-2">
+      {
+        locations.map((location) => (
+          <li class="rounded-md border border-line bg-paper p-5">
+            <h2 class="font-serif text-2xl text-navy">
+              <a class="underline decoration-line underline-offset-2" href={`/locations/${location.slug}/`}>{location.name}</a>
+            </h2>
+            <p class="mt-2 leading-relaxed">{location.lede}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

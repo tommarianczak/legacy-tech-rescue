@@ -1,0 +1,77 @@
+---
+import { site } from "../config/site";
+import { hubs } from "../data/systems";
+import { services } from "../data/services";
+import { locations } from "../data/locations";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-navy-deep text-sand">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-serif text-xl text-paper">{site.name}</p>
+      <p class="mt-2 leading-relaxed">{site.tagline} Remotely across the UK, and on site in the towns listed here.</p>
+      <p class="mt-4">
+        <a class="underline decoration-sand/40 underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p class="mt-1">
+        <a class="underline decoration-sand/40 underline-offset-2" href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+      </p>
+      <p class="mt-3 text-sm">We visit your premises. This site does not publish a street address.</p>
+    </div>
+    <div>
+      <h2 class="font-serif text-lg text-paper">Systems</h2>
+      <ul class="mt-3 grid gap-2">
+        {
+          hubs.map((hub) => (
+            <li>
+              <a class="underline decoration-sand/30 underline-offset-2 hover:text-paper" href={`/systems/${hub.slug}/`}>
+                {hub.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-serif text-lg text-paper">Services</h2>
+      <ul class="mt-3 grid gap-2">
+        {
+          services.map((service) => (
+            <li>
+              <a class="underline decoration-sand/30 underline-offset-2 hover:text-paper" href={`/services/${service.slug}/`}>
+                {service.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-serif text-lg text-paper">On-site towns</h2>
+      <ul class="mt-3 grid gap-2">
+        {
+          locations.map((location) => (
+            <li>
+              <a class="underline decoration-sand/30 underline-offset-2 hover:text-paper" href={`/locations/${location.slug}/`}>
+                {location.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-2 px-4 py-4 text-sm">
+      <a href="/who-we-help/" class="underline decoration-sand/30 underline-offset-2">Who we help</a>
+      <a href="/contact/" class="underline decoration-sand/30 underline-offset-2">Contact</a>
+      <a href="/quote/" class="underline decoration-sand/30 underline-offset-2">Get a quote</a>
+      <a href="/book/" class="underline decoration-sand/30 underline-offset-2">Book</a>
+      <a href="/privacy/" class="underline decoration-sand/30 underline-offset-2">Privacy</a>
+      <a href="/terms/" class="underline decoration-sand/30 underline-offset-2">Terms</a>
+      <p class="w-full text-sand/80">© {year} {site.name}. {site.prices.vatNote} General information, not a contract, until a written quote is accepted.</p>
+    </div>
+  </div>
+</footer>

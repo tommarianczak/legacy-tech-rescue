@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import { hubs, systemsInHub } from "../../data/systems";
+import { crumbSchema, webPageSchema } from "../../lib/schema";
+
+const title = "Legacy systems we support";
+const description = "Access, VBA, VB6, FoxPro, Delphi, Sage, IBM i, COBOL, old PHP and WordPress, unsupported Windows, shop-floor PCs, tills, NAS devices and legacy email.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Systems", path: "/systems/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/systems/" }), crumbSchema(crumbs)]}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy md:text-5xl">The old systems we will actually take on</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">If it still runs the business and other people have retired it, start here. Each system has its own page for the day it breaks.</p>
+    {
+      hubs.map((hub) => (
+        <section class="mt-10">
+          <h2 class="font-serif text-3xl text-navy">
+            <a class="underline decoration-line underline-offset-2" href={`/systems/${hub.slug}/`}>{hub.name}</a>
+          </h2>
+          <p class="mt-2 max-w-3xl leading-relaxed">{hub.lede}</p>
+          <ul class="mt-4 grid gap-3 md:grid-cols-2">
+            {systemsInHub(hub.slug).map((system) => (
+              <li>
+                <a class="block rounded-md border border-line bg-paper p-4 hover:border-teal" href={`/systems/${system.slug}/`}>
+                  <span class="font-serif text-xl text-navy">{system.name}</span>
+                  <span class="mt-1 block text-sm leading-relaxed text-muted">{system.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>

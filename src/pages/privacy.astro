@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+import { crumbSchema, webPageSchema } from "../lib/schema";
+
+const title = "Privacy notice";
+const description = `How ${site.name} uses personal data from the website forms, under UK GDPR. No street address is published. Contact ${site.email}.`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Privacy", path: "/privacy/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/privacy/" }), crumbSchema(crumbs)]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy">Privacy notice</h1>
+    <p class="mt-4 leading-relaxed">This notice explains what {site.name} does with personal data sent through this website. It is written in plain English so you can read it before you use a form. It is not a full register of every future client engagement. Project work has its own data processing terms.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Who we are</h2>
+    <p class="mt-3 leading-relaxed">{site.name} is the controller for enquiries sent through this site. Email {site.email}. We do not publish a street address. If a company number is added to the site configuration it will appear on the about page. Until then, use the email address for privacy requests.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">What we collect</h2>
+    <p class="mt-3 leading-relaxed">The forms ask for your name, organisation, email, phone, the system you need help with, how urgent it is, and a description. Booking requests add a preferred date and time, and a postcode if you want a visit. You may attach a screenshot. There is a hidden field that people are asked to leave blank, used to spot automated spam.</p>
+    <p class="mt-3 leading-relaxed">We do not run advertising or analytics cookies on this site. If Cloudflare Turnstile is switched on, Cloudflare receives the technical data it needs to tell a person from a script. That is described in Cloudflare's own notice. The site key is public. The secret stays on the server that receives the form.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Why</h2>
+    <p class="mt-3 leading-relaxed">We use the details to reply, to decide whether we can help, and to arrange a call or a visit. The lawful basis is steps towards a contract, and legitimate interests in securing the form against spam. We do not sell the details or use them for a mailing list.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">How long</h2>
+    <p class="mt-3 leading-relaxed">Enquiry emails and form submissions are kept long enough to answer and, if you become a client, for the life of the work and a reasonable period afterwards for complaints and insurance. If you ask us to delete an enquiry we did not act on, we will.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Processors</h2>
+    <p class="mt-3 leading-relaxed">The form is sent to the endpoint configured for this site, or to {site.email} if no endpoint is set. That inbox and any form host are processors or separate controllers depending on how they are set up. Booking embeds, if switched on, load Cal.com, Calendly or Google on the booking page only. They do not load on other pages until a booking address is configured.</p>
+    <p class="mt-3 leading-relaxed">When we later access your systems, a separate processing agreement covers that access, including any AI tool that would see client code or data. This website does not send form contents to a public AI chat.</p>
+    <h2 class="mt-8 font-serif text-2xl text-navy">Your rights</h2>
+    <p class="mt-3 leading-relaxed">You can ask for a copy of the enquiry data, a correction, or deletion where we have no reason to keep it. You can complain to the Information Commissioner's Office. Start with an email to {site.email} so we can put it right.</p>
+  </article>
+</Base>

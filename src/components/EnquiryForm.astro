@@ -1,0 +1,163 @@
+---
+import Honeypot from "./Honeypot.astro";
+import Turnstile from "./Turnstile.astro";
+import { formAction, formUsesMailto, site } from "../config/site";
+
+interface Props {
+  formId: string;
+  subject: string;
+  system?: string;
+  service?: string;
+  location?: string;
+  submitLabel?: string;
+  showUrgency?: boolean;
+}
+
+const {
+  formId,
+  subject,
+  system = "",
+  service = "",
+  location = "",
+  submitLabel = "Send this enquiry",
+  showUrgency = true,
+} = Astro.props;
+
+const action = formAction();
+const mailto = formUsesMailto();
+---
+
+<form
+  id={formId}
+  action={action}
+  method="post"
+  enctype={mailto ? "text/plain" : "multipart/form-data"}
+  class="mt-4 grid gap-4"
+>
+  <input type="hidden" name="form_name" value={formId} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="system" value={system} />
+  <input type="hidden" name="service" value={service} />
+  <input type="hidden" name="location" value={location} />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <input type="hidden" name="redirect_to" value={`${site.url}/thank-you/`} />
+  <Honeypot />
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for={`${formId}-name`} class="block text-sm font-medium text-navy">Your name</label>
+      <input
+        id={`${formId}-name`}
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        data-prefill="name"
+        class="mt-1 w-full min-h-11 rounded-md border border-line bg-paper px-3"
+      />
+    </div>
+    <div>
+      <label for={`${formId}-org`} class="block text-sm font-medium text-navy">Organisation</label>
+      <input
+        id={`${formId}-org`}
+        name="organisation"
+        type="text"
+        autocomplete="organization"
+        data-prefill="organisation"
+        class="mt-1 w-full min-h-11 rounded-md border border-line bg-paper px-3"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for={`${formId}-email`} class="block text-sm font-medium text-navy">Email</label>
+      <input
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        data-prefill="email"
+        class="mt-1 w-full min-h-11 rounded-md border border-line bg-paper px-3"
+      />
+    </div>
+    <div>
+      <label for={`${formId}-phone`} class="block text-sm font-medium text-navy">Phone</label>
+      <input
+        id={`${formId}-phone`}
+        name="phone"
+        type="tel"
+        required
+        autocomplete="tel"
+        data-prefill="phone"
+        class="mt-1 w-full min-h-11 rounded-md border border-line bg-paper px-3"
+      />
+    </div>
+  </div>
+
+  {
+    showUrgency && (
+      <div>
+        <label for={`${formId}-urgency`} class="block text-sm font-medium text-navy">
+          How urgent is it?
+        </label>
+        <select
+          id={`${formId}-urgency`}
+          name="urgency"
+          data-prefill="urgency"
+          class="mt-1 w-full min-h-11 rounded-md border border-line bg-paper px-3"
+        >
+          <option value="today">It is down, or it will stop us today</option>
+          <option value="this-week" selected>
+            It needs settling this week
+          </option>
+          <option value="planning">It works, but we should plan</option>
+        </select>
+      </div>
+    )
+  }
+
+  <div>
+    <label for={`${formId}-message`} class="block text-sm font-medium text-navy">What is going on?</label>
+    <textarea
+      id={`${formId}-message`}
+      name="message"
+      rows="5"
+      required
+      data-prefill="message"
+      class="mt-1 w-full rounded-md border border-line bg-paper px-3 py-2"
+    />
+  </div>
+
+  <div>
+    <label class="flex items-start gap-3 text-sm leading-relaxed">
+      <input type="checkbox" name="consent" value="yes" required class="mt-1 h-4 w-4" />
+      <span>
+        I agree to {site.name} using these details to reply to this enquiry. See the
+        <a href="/privacy/" class="underline decoration-line underline-offset-2">privacy notice</a>.
+      </span>
+    </label>
+  </div>
+
+  <Turnstile />
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button
+      type="submit"
+      class="inline-flex min-h-11 items-center justify-center rounded-md bg-teal px-4 font-medium text-white hover:bg-teal-dark"
+    >
+      {submitLabel}
+    </button>
+    <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`} class="text-sm underline decoration-line underline-offset-2">
+      Or email {site.email}
+    </a>
+  </div>
+  {
+    mailto && (
+      <p class="text-sm text-muted">
+        The online form endpoint is not switched on yet, so this form opens an email instead. You can also write straight to {site.email}.
+      </p>
+    )
+  }
+</form>

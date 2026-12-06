@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingCard from "../components/BookingCard.astro";
+import WhatNext from "../components/WhatNext.astro";
+import { bookingEvent, gbp, site } from "../config/site";
+import { crumbSchema, faqSchema, webPageSchema } from "../lib/schema";
+
+const title = "Fixed prices and the day rate";
+const description = `Remote health checks from ${gbp(site.prices.healthCheckFrom)}, care plans from ${gbp(site.prices.carePlans[0].monthly)} a month, and a published day rate of ${gbp(site.prices.dayRate)}. ${site.prices.vatNote}`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Pricing", path: "/pricing/" },
+];
+const faqs = [
+  {
+    question: "Why publish a day rate if you prefer fixed prices?",
+    answer: `Because some work is outside a quote: a day you want us on site before the scope is clear, or a change you ask for halfway through. The rate is ${gbp(site.prices.dayRate)}. We tell you before we use it.`,
+  },
+  {
+    question: "Are the care plan hours a cap or a target?",
+    answer: "A cap. Unused hours do not roll over. Work beyond them is quoted or charged at the day rate, with a warning first.",
+  },
+  {
+    question: "Do you discount because you use AI?",
+    answer: "No. AI is how the same outcome takes less of our time. The price is for the outcome, the backup and the person who signs it off. Discounting the day because a draft was faster would be a worse service.",
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[
+    webPageSchema({ name: title, description, path: "/pricing/" }),
+    crumbSchema(crumbs),
+    faqSchema(faqs),
+    {
+      "@type": "OfferCatalog",
+      name: "Legacy Tech Rescue prices",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "Remote health check",
+          priceCurrency: "GBP",
+          price: site.prices.healthCheckFrom,
+          description: `From ${gbp(site.prices.healthCheckFrom)}, ${site.prices.vatNote}`,
+          url: `${site.url}/services/health-check/`,
+        },
+        {
+          "@type": "Offer",
+          name: "Day rate",
+          priceCurrency: "GBP",
+          price: site.prices.dayRate,
+          description: "Published day rate for work outside a fixed quote",
+          url: `${site.url}/pricing/`,
+        },
+      ],
+    },
+  ]}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="max-w-3xl font-serif text-4xl text-navy md:text-5xl">Fixed prices for the outcome. A day rate when you want one.</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">
+      The health check is the front door. Projects are quoted after we have seen the system. Care plans are for keeping it running. The day rate is published so out-of-scope work is not a negotiation in the middle of a fault.
+    </p>
+    <p class="mt-3 text-sm text-muted">{site.prices.vatNote} Figures on this page are the ones in the site configuration, so they can be changed in one place.</p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h2 class="font-serif text-2xl text-navy">Remote health check</h2>
+        <p class="mt-2 font-serif text-4xl text-teal">From {gbp(site.prices.healthCheckFrom)}</p>
+        <p class="mt-3 leading-relaxed">One system, written findings, a backup result, and a priced next step. You can stop after the document.</p>
+        <a class="mt-4 inline-block underline" href="/services/health-check/">What the health check includes</a>
+      </section>
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h2 class="font-serif text-2xl text-navy">Day rate</h2>
+        <p class="mt-2 font-serif text-4xl text-teal">{gbp(site.prices.dayRate)}</p>
+        <p class="mt-3 leading-relaxed">{site.travelNote}</p>
+        <a class="mt-4 inline-block underline" href="/services/on-site-visit/">On-site days</a>
+      </section>
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h2 class="font-serif text-2xl text-navy">Free triage</h2>
+        <p class="mt-2 font-serif text-4xl text-teal">15 minutes</p>
+        <p class="mt-3 leading-relaxed">Enough to say whether we can help, and whether you need a call, a health check or someone on site.</p>
+        <a class="mt-4 inline-block underline" href="/book/#triage">Book the call</a>
+      </section>
+    </div>
+
+    <h2 class="mt-12 font-serif text-3xl text-navy">Care plans</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">From {gbp(site.prices.carePlans[0].monthly)} a month, after we have seen the system. These are not unlimited retainers.</p>
+    <div class="mt-6 grid gap-4 lg:grid-cols-3">
+      {
+        site.prices.carePlans.map((plan) => (
+          <section class="rounded-md border border-line bg-paper p-5">
+            <h3 class="font-serif text-2xl text-navy">{plan.name}</h3>
+            <p class="mt-1 font-serif text-3xl text-teal">{gbp(plan.monthly)}<span class="text-base text-muted"> a month</span></p>
+            <p class="mt-3 leading-relaxed">{plan.summary}</p>
+            <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+              {plan.includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+    <p class="mt-4">
+      <a class="underline" href="/services/care-plans/">Care plan terms, in plain English</a>
+    </p>
+
+    <h2 class="mt-12 font-serif text-3xl text-navy">Projects</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">Stabilising, documentation and migration are quoted as a fixed fee for a written result. We do not start a rewrite in order to discover the price. Emergency work can start at the day rate if you want us moving before a quote is typed.</p>
+
+    <div class="mt-10">
+      <BookingCard event={bookingEvent("health-check")} />
+    </div>
+    <WhatNext />
+    <section class="mt-10">
+      <h2 class="font-serif text-3xl text-navy">Pricing questions</h2>
+      <div class="mt-4 divide-y divide-line border-y border-line">
+        {
+          faqs.map((faq) => (
+            <div class="py-5">
+              <h3 class="font-serif text-xl text-navy">{faq.question}</h3>
+              <p class="mt-2 max-w-3xl leading-relaxed">{faq.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </article>
+</Base>

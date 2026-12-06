@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingCard from "../components/BookingCard.astro";
+import WhatNext from "../components/WhatNext.astro";
+import { site } from "../config/site";
+import { crumbSchema, reserveAction, webPageSchema } from "../lib/schema";
+
+const title = "Book a call or a visit";
+const description = "Book a free 15-minute triage call, a remote health check, an on-site survey, or an emergency callback. If online booking is not connected, request a time.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Book", path: "/book/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[
+    webPageSchema({ name: title, description, path: "/book/" }),
+    crumbSchema(crumbs),
+    ...site.booking.events.map((event) => reserveAction(event.name, `#${event.id}`)),
+  ]}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy md:text-5xl">Book a time</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">Four kinds of conversation. Pick the one that matches the day you are having. {site.response.urgent}</p>
+    <div class="mt-8 grid gap-6">
+      {site.booking.events.map((event) => <BookingCard event={event} />)}
+    </div>
+    <WhatNext />
+  </article>
+</Base>
+
+<script is:inline src="/scripts/prefill.js" defer></script>
