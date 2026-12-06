@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import WhatNext from "../components/WhatNext.astro";
+import { site, telHref, whatsappHref } from "../config/site";
+import { crumbSchema, webPageSchema } from "../lib/schema";
+
+const title = "Contact and quotes";
+const description = `Contact ${site.name} for a quote, a triage call or an emergency callback. We reply the same working day, and aim to phone within an hour if it is urgent.`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/contact/" }), crumbSchema(crumbs)]}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy md:text-5xl">Get help now</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">{site.response.urgent} {site.response.standard}</p>
+    <p class="mt-2 max-w-3xl leading-relaxed">{site.hours.summary}. {site.response.outOfHours}</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="inline-flex min-h-11 items-center rounded-md bg-rust px-4 font-medium text-white" href="/book/#emergency">Emergency callback</a>
+      <a class="inline-flex min-h-11 items-center rounded-md border border-navy px-4 font-medium text-navy" href="/book/">Book a time</a>
+      <a class="inline-flex min-h-11 items-center rounded-md border border-line bg-paper px-4" href={telHref}>Call {site.phoneDisplay}</a>
+      <a class="inline-flex min-h-11 items-center rounded-md border border-line bg-paper px-4" href={whatsappHref}>WhatsApp</a>
+      <a class="inline-flex min-h-11 items-center underline" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div id="urgent" class="mt-8 rounded-md border border-rust/30 bg-paper p-5">
+      <h2 class="font-serif text-2xl text-navy">If it is down</h2>
+      <p class="mt-2 max-w-3xl leading-relaxed">Use the emergency callback rather than waiting on email. Tell us what stopped, the town, and a phone number that is not a mailbox on the broken server.</p>
+    </div>
+    <div class="mt-8 max-w-3xl rounded-md border border-line bg-paper p-5">
+      <h2 class="font-serif text-2xl text-navy">Send an enquiry</h2>
+      <EnquiryForm formId="contact" subject="Website enquiry" />
+    </div>
+    <p class="mt-6">
+      <a class="underline" href="/quote/">Prefer the short "what's broken?" questions</a>
+    </p>
+    <WhatNext />
+  </article>
+</Base>
+
+<script is:inline src="/scripts/prefill.js" defer></script>

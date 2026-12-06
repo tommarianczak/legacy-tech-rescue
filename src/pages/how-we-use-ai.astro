@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import FaqList from "../components/FaqList.astro";
+import WhatNext from "../components/WhatNext.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import { site } from "../config/site";
+import { crumbSchema, faqSchema, webPageSchema } from "../lib/schema";
+
+const title = "How we use AI";
+const description = "AI helps us read old code, draft documentation and prepare tests faster. A person signs off every change, we back up first, and UK GDPR terms cover your data.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "How we use AI", path: "/how-we-use-ai/" },
+];
+const faqs = [
+  {
+    question: "Will a model change our live system on its own?",
+    answer: "No. A person decides the change, works on a copy where that is possible, and you sign off anything that alters live behaviour. The model drafts. It does not approve.",
+  },
+  {
+    question: "Do you paste our database into a public chat?",
+    answer: "No. Client code and data stay out of public consumer tools. Any AI service that would see client material is named as a sub-processor in the data processing terms, with a purpose and a retention note.",
+  },
+  {
+    question: "Does AI mean a cheaper day?",
+    answer: "It means we can often finish the reading and the documentation with fewer days of ours. The quote is for the outcome. Charging by the day and then going faster would be a discount dressed as a method.",
+  },
+  {
+    question: "Where is AI the wrong tool?",
+    answer: "Hardware, a machine that has stopped, a password only a person knows, and the reason the business process works the way it does. Also any logic where a fluent wrong answer would be expensive. Those stay human, on site when they must be.",
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[
+    webPageSchema({ name: title, description, path: "/how-we-use-ai/" }),
+    crumbSchema(crumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="max-w-3xl font-serif text-4xl text-navy md:text-5xl">AI makes the engineering faster and more thorough. A person signs it off.</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">We use AI to read old code, draft a map of what calls what, write the first version of a runbook, and suggest tests. We do not use it as a junior that is allowed to touch production.</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h2 class="font-serif text-2xl text-navy">Where it earns its place</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+          <li>Reading VBA, VB6, PHP, COBOL or a pile of Access queries and drafting a plain-English map</li>
+          <li>Turning that map into documentation an operator can check</li>
+          <li>Suggesting tests and data-migration checks for a slice we are about to move</li>
+          <li>Comparing a restore against what the business expected to see</li>
+        </ul>
+      </section>
+      <section class="rounded-md border border-line bg-paper p-5">
+        <h2 class="font-serif text-2xl text-navy">Where it does not</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+          <li>Deciding that a change is safe</li>
+          <li>Skipping a backup because the draft looked confident</li>
+          <li>Complex rules that the model only half understood</li>
+          <li>Anything physical: disks, dongles, panels, cabinets, people</li>
+        </ul>
+      </section>
+    </div>
+    <h2 class="mt-10 font-serif text-3xl text-navy">The order of a change</h2>
+    <ol class="mt-4 max-w-3xl list-decimal space-y-3 pl-5 leading-relaxed">
+      <li>We agree the scope in writing. A health check or a fixed quote, not a vague instruction to modernise.</li>
+      <li>We take a backup, and we prove it reads back, before live data is at risk.</li>
+      <li>We work on a copy where the system allows it. AI can help read and draft there.</li>
+      <li>A person reviews the result against the real screens, totals or job logs.</li>
+      <li>You sign off anything that changes how the live system behaves. Then we do it, with a way back.</li>
+    </ol>
+    <h2 class="mt-10 font-serif text-3xl text-navy">Your data</h2>
+    <p class="mt-3 max-w-3xl leading-relaxed">When we can see personal data in your systems we act as a processor under UK GDPR. The contract is the data processing terms we send with the quote: what we access, why, how long we keep notes, and which sub-processors, including any AI service, are allowed to see it.</p>
+    <p class="mt-3 max-w-3xl leading-relaxed">Least privilege and a log of access are part of that, not a slogan. {site.name} does not train public models on your code. If a future tool would, it will be in the terms before it is used, and you can refuse it.</p>
+    <p class="mt-3 max-w-3xl leading-relaxed">This page is our method. It is not a claim that a model can replace a controls engineer, an accountant, or the person who knows why the Friday job is different.</p>
+    <FaqList faqs={faqs} />
+    <WhatNext />
+    <CtaPanel
+      heading="Ask how this would apply to your system"
+      body="Tell us the language or the server. We will say whether AI is useful for the reading, and what still has to be done by hand."
+      subject="How you use AI"
+      service="How we use AI"
+    />
+  </article>
+</Base>

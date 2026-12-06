@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+import { crumbSchema, webPageSchema } from "../lib/schema";
+
+const title = "About";
+const description = `${site.name} is a small UK practice that keeps old systems running and safe, remotely or on site, at fixed prices. Engineer-led, with human sign-off.`;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/about/" }), crumbSchema(crumbs)]}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="max-w-3xl font-serif text-4xl text-navy md:text-5xl">A small practice for systems other people have retired</h1>
+    <div class="mt-6 max-w-3xl space-y-4 leading-relaxed">
+      <p>{site.name} keeps old, broken and out-of-support technology running and safe. The promise is practical: the system works, it can be restored, it is harder to misuse, and you know what it does. Remotely where that is honest. On site where it is not.</p>
+      <p>We sell fixed prices for a result. A health check, a stabilising project, a move of one slice, a monthly plan. The day rate is published for the work that does not fit a quote. AI is used to read and document faster. A person signs off the change, and a backup comes first.</p>
+      <p>The regular on-site area is Thame, Oxford, Aylesbury, High Wycombe, Bicester, Banbury, Reading and Milton Keynes. Remote support is UK-wide. We visit your premises. This website does not publish a street address, a personal mobile or a home office.</p>
+      <p>Professional indemnity insurance is arranged for paid work, and the certificate is available when you ask. We send a data processing agreement when we will see personal data. We do not invent a company number or a VAT number here.</p>
+      {
+        site.companyNumber && (
+          <p>Company number {site.companyNumber}.</p>
+        )
+      }
+      {
+        site.vatNumber && <p>VAT number {site.vatNumber}.</p>
+      }
+      <p>If you are an accountant or a local IT firm who keeps being shown an Access database or a Windows 7 machine PC, you can introduce the client. We will not take the rest of their IT with us.</p>
+    </div>
+    <p class="mt-8">
+      <a class="inline-flex min-h-11 items-center rounded-md bg-teal px-4 font-medium text-white" href="/contact/">Contact {site.name}</a>
+    </p>
+  </article>
+</Base>
