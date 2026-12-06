@@ -1,0 +1,11 @@
+---
+import { site } from "../config/site";
+---
+
+{
+  site.form.turnstileSiteKey && (
+    <div class="mt-4">
+      <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-theme="light" />
+    </div>
+  )
+}
