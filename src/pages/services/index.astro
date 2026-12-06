@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import { services } from "../../data/services";
+import { crumbSchema, webPageSchema } from "../../lib/schema";
+
+const title = "Legacy support services";
+const description = "Emergency break-fix, a fixed-price health check, stabilising and documentation, migration, monthly care plans, on-site visits and safe remote support.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  crumbs={crumbs}
+  jsonLd={[webPageSchema({ name: title, description, path: "/services/" }), crumbSchema(crumbs)]}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="font-serif text-4xl text-navy md:text-5xl">How we take the work on</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed">Start with a health check or an emergency call. Stay for a documented, backed-up system and, if you want, a monthly plan. Move it only when that is the cheaper risk.</p>
+    <ul class="mt-8 grid gap-4">
+      {
+        services.map((service) => (
+          <li class="rounded-md border border-line bg-paper p-5">
+            <h2 class="font-serif text-2xl text-navy">
+              <a class="underline decoration-line underline-offset-2" href={`/services/${service.slug}/`}>{service.name}</a>
+            </h2>
+            <p class="mt-2 max-w-3xl leading-relaxed">{service.lede}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
