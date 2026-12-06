@@ -1,0 +1,110 @@
+---
+import { bookingFrameSrc, site } from "../config/site";
+import type { BookingEvent } from "../config/site";
+
+interface Props {
+  event: BookingEvent;
+}
+
+const { event } = Astro.props;
+const src = bookingFrameSrc(event);
+const slots = ["Morning, 8:30am to 12:00pm", "Early afternoon, 12:00pm to 3:00pm", "Late afternoon, 3:00pm to 6:00pm"];
+---
+
+<article id={event.id} class="scroll-mt-36 rounded-md border border-line bg-paper p-5 md:p-6">
+  <h2 class="font-serif text-2xl text-navy">{event.name}</h2>
+  <p class="mt-1 text-sm text-muted">{event.duration}</p>
+  <p class="mt-3 max-w-3xl leading-relaxed">{event.summary}</p>
+
+  {
+    src ? (
+      <iframe
+        class="mt-5 w-full rounded-md border border-line bg-cream"
+        style="min-height: 680px"
+        src={src}
+        title={event.name}
+        loading="lazy"
+      />
+    ) : (
+      <form
+        class="mt-5 grid gap-4"
+        action={site.form.endpoint.trim() || `mailto:${site.email}`}
+        method="post"
+        enctype={site.form.endpoint.trim() ? "multipart/form-data" : "text/plain"}
+      >
+        <input type="hidden" name="form_name" value={`booking-${event.id}`} />
+        <input type="hidden" name="subject" value={event.name} />
+        <input type="hidden" name="booking_type" value={event.id} />
+        <input type="hidden" name="page" value={Astro.url.pathname} />
+        <input type="hidden" name="redirect_to" value={`${site.url}/thank-you/`} />
+        <p class="text-sm text-muted">
+          Online booking for this appointment is not connected yet. Ask for a time and we will confirm by phone or email.
+        </p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for={`${event.id}-name`} class="block text-sm font-medium text-navy">Your name</label>
+            <input id={`${event.id}-name`} name="name" type="text" required autocomplete="name" data-prefill="name" class="mt-1 w-full min-h-11 rounded-md border border-line bg-cream px-3" />
+          </div>
+          <div>
+            <label for={`${event.id}-phone`} class="block text-sm font-medium text-navy">Phone</label>
+            <input id={`${event.id}-phone`} name="phone" type="tel" required autocomplete="tel" data-prefill="phone" class="mt-1 w-full min-h-11 rounded-md border border-line bg-cream px-3" />
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for={`${event.id}-email`} class="block text-sm font-medium text-navy">Email</label>
+            <input id={`${event.id}-email`} name="email" type="email" required autocomplete="email" data-prefill="email" class="mt-1 w-full min-h-11 rounded-md border border-line bg-cream px-3" />
+          </div>
+          <div>
+            <label for={`${event.id}-date`} class="block text-sm font-medium text-navy">Preferred date</label>
+            <input id={`${event.id}-date`} name="preferred_date" type="date" required class="mt-1 w-full min-h-11 rounded-md border border-line bg-cream px-3" />
+          </div>
+        </div>
+        <fieldset>
+          <legend class="text-sm font-medium text-navy">Preferred time</legend>
+          <div class="mt-2 grid gap-2">
+            {slots.map((slot) => (
+              <label class="flex items-center gap-3 text-sm">
+                <input type="radio" name="preferred_time" value={slot} required class="h-4 w-4" />
+                <span>{slot}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {event.needsLocation && (
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for={`${event.id}-postcode`} class="block text-sm font-medium text-navy">Postcode of the site</label>
+              <input id={`${event.id}-postcode`} name="postcode" type="text" required autocomplete="postal-code" data-prefill="postcode" class="mt-1 w-full min-h-11 rounded-md border border-line bg-cream px-3" />
+            </div>
+            <div>
+              <label for={`${event.id}-town`} class="block text-sm font-medium text-navy">Town</label>
+              <input id={`${event.id}-town`} name="town" type="text" required data-prefill="location" class="mt-1 w-full min-h-11 rounded-md border border-line bg-cream px-3" />
+            </div>
+          </div>
+        )}
+        <div>
+          <label for={`${event.id}-notes`} class="block text-sm font-medium text-navy">
+            {event.id === "emergency" ? "What has stopped?" : "Anything we should know"}
+          </label>
+          <textarea id={`${event.id}-notes`} name="message" rows="4" required class="mt-1 w-full rounded-md border border-line bg-cream px-3 py-2" />
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for={`${event.id}-website`}>Website</label>
+          <input id={`${event.id}-website`} name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        {site.form.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-theme="light" />}
+        <label class="flex items-start gap-3 text-sm leading-relaxed">
+          <input type="checkbox" name="consent" value="yes" required class="mt-1 h-4 w-4" />
+          <span>
+            I agree to {site.name} using these details to arrange this conversation. See the
+            <a class="underline" href="/privacy/">privacy notice</a>.
+          </span>
+        </label>
+        <button type="submit" class="inline-flex min-h-11 w-fit items-center rounded-md bg-teal px-4 font-medium text-white hover:bg-teal-dark">
+          Request this time
+        </button>
+      </form>
+    )
+  }
+</article>
